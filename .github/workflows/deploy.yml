@@ -1,0 +1,65 @@
+name: Deploy static site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to shared hosting
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Validate deployment settings
+        env:
+          FTP_SERVER: ${{ vars.FTP_SERVER }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::error::Set the FTP_SERVER repository variable."
+            exit 1
+          fi
+          if [ -z "$FTP_SERVER_DIR" ]; then
+            echo "::error::Set the FTP_SERVER_DIR repository variable."
+            exit 1
+          fi
+          case "$FTP_SERVER_DIR" in
+            */) ;;
+            *)
+              echo "::error::FTP_SERVER_DIR must end with a slash."
+              exit 1
+              ;;
+          esac
+
+      - name: Upload static site over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ vars.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ vars.FTP_PORT || '21' }}
+          protocol: ftps
+          security: strict
+          local-dir: ./
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            **/.DS_Store
+            **/.gitignore
+          log-level: minimal

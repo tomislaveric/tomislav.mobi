@@ -31,8 +31,16 @@ jobs:
             echo "::error::Set the FTP_SERVER repository variable."
             exit 1
           fi
+          if [ "$FTP_SERVER" = "SET_ME_FTP_SERVER" ]; then
+            echo "::error::Replace the FTP_SERVER placeholder with your host name."
+            exit 1
+          fi
           if [ -z "$FTP_SERVER_DIR" ]; then
             echo "::error::Set the FTP_SERVER_DIR repository variable."
+            exit 1
+          fi
+          if [ "$FTP_SERVER_DIR" = "SET_ME_FTP_SERVER_DIR" ]; then
+            echo "::error::Replace the FTP_SERVER_DIR placeholder with your document-root path."
             exit 1
           fi
           case "$FTP_SERVER_DIR" in

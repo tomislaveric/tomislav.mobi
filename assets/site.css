@@ -262,8 +262,8 @@ h1 {
   color: var(--gold);
 }
 
-.project-card.nootrion h3 {
-  color: var(--green);
+.project-card.yumrise h3 {
+  color: #ff8f5e;
 }
 
 .project-description {

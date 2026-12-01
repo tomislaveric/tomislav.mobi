@@ -159,10 +159,6 @@ h1 {
 }
 
 .section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
   margin-bottom: 1.4rem;
 }
 
@@ -175,8 +171,23 @@ h1 {
 
 .section-heading p {
   max-width: 33rem;
-  margin: 0;
+  margin: 0 0 0.6rem;
   color: var(--muted);
+}
+
+.soon-badge {
+  margin-left: auto;
+  align-self: flex-start;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid rgb(232 184 10 / 45%);
+  border-radius: 99px;
+  background: rgb(232 184 10 / 10%);
+  color: var(--gold);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .project-grid {
@@ -259,6 +270,17 @@ h1 {
   min-height: 4.9em;
   margin-bottom: 1.5rem;
   color: #d3d8d1;
+}
+
+.project-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: #070b0a;
 }
 
 .project-meta {
@@ -460,14 +482,6 @@ h1 {
 
   .project-description {
     min-height: 0;
-  }
-
-  .section-heading {
-    display: block;
-  }
-
-  .section-heading p {
-    margin-top: 0.8rem;
   }
 
   .site-footer {
